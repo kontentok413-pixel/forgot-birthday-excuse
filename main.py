@@ -22,8 +22,9 @@ ENTRY = (
 def validate_entry(text: str) -> str:
     if not (1 <= len(text) <= 200):
         raise ValueError(f"Entry length must be 1-200 characters, got {len(text)}.")
-    if "\n" in text or "\r" in text:
-        raise ValueError("Entry must be a single line with no newline characters.")
+    lines = text.splitlines()
+    if len(lines) != 1 or lines[0] != text:
+        raise ValueError("Entry must be a single line with no line break characters.")
     if not text.strip():
         raise ValueError("Entry must not be empty or whitespace only.")
     return text
